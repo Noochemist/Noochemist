@@ -1,0 +1,9 @@
+jsonArr=["a","b","c"]
+jsonHasComma=true
+raw=__V = [ "weibo", "qq", "x" ]
+
+rawHasComma=true
+raw0=__V = [ "weibo", "qq", "x" ]
+rawPipe=__V|=|[|"weibo",|"qq",|"x"|]
+back=[ weibo,qq,x ] len=3
+END

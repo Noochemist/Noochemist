@@ -1,0 +1,21 @@
+theme real path(s): languages.en.params.theme
+avatar real path(s): params.author.avatar
+TREE leaf count (excl object): 151
+kvMap size: 131
+MISSES from tree: menu.main | outputs.home[0] | outputs.home[1] | outputs.page[0] | outputs.section[0] | outputs.section[1] | outputs.taxonomy[0] | outputs.taxonomy[1] | params.meta.keywords[0] | params.meta.keywords[1] | params.meta.keywords[2] | params.share.platforms[0] | params.share.platforms[1] | params.share.platforms[2] | params.share.platforms[3] | params.share.platforms[4] | params.share.platforms[5] | params.share.platforms[6] | params.share.platforms[7] | params.share.platforms[8]
+kv not in tree: none
+EDIT TESTS:
+baseURL: value-ok=true lit="\"\\\"https://example.org/new-blog/\\\"\""
+defaultContentLanguage: value-ok=true lit="\"\\\"zh-cn\\\"\""
+build.writeStats: value-ok=true lit="\"true\""
+outputs.home: value-ok=true lit="\"[ \\\"HTML\\\", \\\"RSS\\\", \\\"JSON\\\" ]\""
+languages.zh-hans.title: value-ok=true lit="\"\\\"My HugMedia Blog 中文\\\"\""
+params.author.avatar: value-ok=true lit="\"\\\"https://img.example/a.png\\\"\""
+pagination.pagerSize: value-ok=true lit="\"22\""
+imaging.avif.quality: value-ok=true lit="\"86\""
+markup.goldmark.renderer.unsafe: value-ok=true lit="\"false\""
+MENU TESTS:
+remove-last: before=6 after=5 ok=true
+re-add: count=6 ok=true
+re-add-first-key=identifier,name,pageRef,weight
+ALL OK
