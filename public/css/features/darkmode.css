@@ -1,0 +1,69 @@
+/* <stdin> */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+}
+:root[data-theme=dark],
+:root[data-theme=dark] body,
+:root[data-theme=dark] body[class|=style] {
+  --color-canvas: #0f1419;
+  --color-surface: #161c23;
+  --color-fg: #e4e9ef;
+  --color-fg-soft: #aab4c0;
+  --color-muted: #64707e;
+  --color-line: #2a3340;
+  --color-hover-bg: #222b37;
+  --color-link: #7aa2f7;
+  --color-brand: #6b8cff;
+  --color-brand-contrast:#ffffff;
+}
+body[class|=style] {
+}
+:root[data-theme=dark] img {
+  filter: brightness(0.9) contrast(1.05);
+}
+:root[data-theme=dark] body[class|=style] {
+  --brand-soft: #3a2433;
+  --brand-hover: #ff6480;
+  --brand: var(--color-brand);
+  --link: var(--color-link);
+}
+:root[data-theme=dark] body {
+  color: var(--color-fg);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--input-height, 2rem);
+  padding: 0 var(--space-3, 0.75rem);
+  border: 1px solid var(--color-line, rgba(0,0,0,0.12));
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface, transparent);
+  color: var(--color-fg, inherit);
+  font-family: var(--font-nav, inherit);
+  font-size: var(--text-sm, 0.875rem);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--duration, 0.15s) var(--ease, ease);
+}
+.theme-toggle:hover {
+  border-color: var(--color-brand, currentColor);
+}
+.theme-toggle svg {
+  width: 1.15em;
+  height: 1.15em;
+  display: block;
+}
+.theme-toggle__dark {
+  display: none;
+}
+:root[data-theme=dark] .theme-toggle__light {
+  display: none;
+}
+:root[data-theme=dark] .theme-toggle__dark {
+  display: inline-flex;
+}
+/*# sourceMappingURL=darkmode.css.map */

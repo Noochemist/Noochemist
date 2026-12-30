@@ -1,0 +1,130 @@
+/* <stdin> */
+.toc {
+  font-size: var(--text-sm);
+}
+.toc__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-bold);
+  margin-bottom: var(--space-2);
+  color: var(--color-fg);
+}
+.toc .toc-expand-all {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 1.4em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-fg-soft);
+  opacity: 0.55;
+  cursor: pointer;
+  font-size: calc(var(--text-sm) * 0.85);
+  transition: color var(--duration, 0.15s) var(--ease, ease), opacity var(--duration, 0.15s) var(--ease, ease);
+}
+.toc .toc-expand-all::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 0.4em solid currentColor;
+  border-top: 0.3em solid transparent;
+  border-bottom: 0.3em solid transparent;
+  transition: transform var(--duration, 0.15s) var(--ease, ease);
+}
+.toc .toc-expand-all[aria-expanded=false]::before {
+  transform: rotate(90deg);
+}
+.toc .toc-expand-all:hover {
+  color: var(--color-brand);
+  opacity: 1;
+}
+.toc .toc-expand-all[hidden] {
+  display: none;
+}
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+.toc ul ul {
+  padding-left: var(--space-4);
+}
+.toc a {
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  padding-left: calc(var(--space-2) + 1em);
+  color: var(--color-fg-soft);
+  border-left: 2px solid transparent;
+}
+.toc a:hover {
+  color: var(--color-brand);
+  text-decoration: none;
+}
+.toc a.is-active {
+  color: var(--color-brand);
+  border-left-color: var(--color-brand);
+  font-weight: var(--weight-medium);
+}
+.toc--sticky {
+  position: sticky;
+  top: calc(var(--navbar-height, 3.25rem) + var(--space-4));
+  max-height: calc(100vh - 6rem - var(--footer-h, 0rem) - var(--space-2));
+  overflow-y: auto;
+}
+.toc li {
+  position: relative;
+}
+.toc .toc-toggle {
+  position: absolute;
+  top: 0;
+  height: calc(var(--text-sm) * var(--leading-normal) + var(--space-1) * 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-2) + 1em + var(--toc-edge, 0px));
+  left: calc(-1 * var(--toc-edge, 0px));
+  padding: 0;
+  padding-left: var(--toc-edge, 0px);
+  border: 0;
+  background: none;
+  color: var(--color-fg-soft);
+  opacity: 0.55;
+  cursor: pointer;
+  font-size: calc(var(--text-sm) * 0.85);
+  transition: color var(--duration, 0.15s) var(--ease, ease), opacity var(--duration, 0.15s) var(--ease, ease);
+}
+.toc ul ul .toc-toggle {
+  left: calc(-1 * var(--space-4, 1rem) - var(--toc-edge, 0px));
+  width: calc(var(--space-2) + var(--space-4, 1rem) + 1em + var(--toc-edge, 0px));
+  padding-left: calc(var(--space-4, 1rem) + var(--toc-edge, 0px));
+}
+.toc ul ul ul .toc-toggle {
+  left: calc(-2 * var(--space-4, 1rem) - var(--toc-edge, 0px));
+  width: calc(var(--space-2) + 2 * var(--space-4, 1rem) + 1em + var(--toc-edge, 0px));
+  padding-left: calc(2 * var(--space-4, 1rem) + var(--toc-edge, 0px));
+}
+.toc .toc-toggle::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 0.4em solid currentColor;
+  border-top: 0.3em solid transparent;
+  border-bottom: 0.3em solid transparent;
+  transition: transform var(--duration, 0.15s) var(--ease, ease);
+}
+.toc .toc-toggle[aria-expanded=false]::before {
+  transform: rotate(90deg);
+}
+.toc .toc-toggle:hover {
+  color: var(--color-brand);
+  opacity: 1;
+}
+.toc .toc-toggle[aria-expanded=false] ~ ul {
+  display: none;
+}
+/*# sourceMappingURL=toc.css.map */

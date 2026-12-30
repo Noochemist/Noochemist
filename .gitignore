@@ -2,7 +2,6 @@
 # project specific
 # ============================================
 .hugo_build.lock
-public/
 hugo.log
 hugo.pid
 tests/reports/

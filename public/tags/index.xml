@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags | 炼心士</title>
+    <link>http://localhost:1313/tags/</link>
+    <description>Recent content in Tags on 炼心士</description>
+    <generator>Hugo</generator>
+    <language>zh-hans</language>
+    <atom:link href="http://localhost:1313/tags/" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

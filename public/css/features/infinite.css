@@ -1,0 +1,92 @@
+/* <stdin> */
+[data-infinite-pagination] [data-infinite-sentinel] {
+  display: block;
+  height: 1px;
+  visibility: hidden;
+}
+[data-infinite-grid] [data-infinite-sentinel-top] {
+  display: block;
+  grid-column: 1 / -1;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  visibility: hidden;
+}
+@keyframes infinite-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-infinite-grid] .infinite-page-enter {
+  animation: infinite-page-in 0.4s ease both;
+}
+[data-infinite-status] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--infinite-bar-bot, 0) + var(--infinite-bar-h, 3.75rem) + 0.25rem);
+  z-index: 39;
+  display: none;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+  max-width: 90vw;
+  margin: 0 auto;
+  pointer-events: none;
+}
+[data-infinite-pagination][data-state=loading] [data-infinite-status],
+[data-infinite-pagination][data-state=end] [data-infinite-status],
+[data-infinite-pagination][data-state=error] [data-infinite-status] {
+  display: block;
+  color: var(--color-muted, rgba(0, 0, 0, 0.45));
+  animation: infinite-page-in 0.3s ease both;
+}
+body[data-infinite-pulling] [data-infinite-status] {
+  display: none !important;
+}
+[data-infinite-pagination][data-state=loading] [data-infinite-status]::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.15em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: infinite-spin 0.7s linear infinite;
+}
+@keyframes infinite-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+[data-infinite-pull] {
+  height: 0;
+  overflow: hidden;
+  position: relative;
+}
+[data-infinite-pull] [data-infinite-pull-inner] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: calc(var(--infinite-bar-bot, 0) + var(--infinite-bar-h, 3.75rem) + 0.25rem);
+  pointer-events: none;
+}
+[data-infinite-pull] [data-infinite-pull-text] {
+  font-size: var(--text-sm, 0.875rem);
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+  max-width: 90vw;
+  opacity: 1;
+}
+/*# sourceMappingURL=infinite.css.map */
