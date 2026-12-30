@@ -4,7 +4,7 @@
 # 五种社交风格可通过 [params.style] 一键切换
 # 本文件为 hugo.example.toml 的修正版（原版备份为 hugo.example.seed_code.toml）
 # ═══════════════════════════════════════════════════════════
-
+theme = "HugoMedia"
 # ───────────────────────────────────────────────────────────
 # 基础配置
 # ───────────────────────────────────────────────────────────
@@ -17,23 +17,92 @@ defaultContentLanguage = "zh-hans"
 
 [languages]
   [languages.zh-hans]
-    title        = "My HugoMedia Blog"
+    title        = "炼心士"
     contentDir   = "content/zh-hans"
     label        = "中文"       # 语言切换器显示名
     weight       = 1           # 排序，越小越靠前（默认语言）
     [languages.zh-hans.params]
       shortLabel = "中"        # 语言切换按钮简短标签（省略则为 label）
-  [languages.en]
-    title        = "My HugoMedia Blog EN"
-    contentDir   = "content/en"
-    label        = "English"
-    weight       = 2
-    [languages.en.params]
-      shortLabel = "En"
+
+#   [languages.en]
+#     title        = "Noochemist"
+#     contentDir   = "content/en"
+#     label        = "English"
+#     weight       = 2
+#     [languages.en.params]
+#       shortLabel = "En"
+# 
+#   [languages.lzh]
+#     title      = 'HugoMedia'
+#     contentDir = 'content/lzh'
+#     label      = '文言'
+#     weight     = 6
     # 扩展更多语言：追加一个 [languages.xx] 块 + 对应 contentDir 即可
 # 注意：theme = "." 表示本目录即主题（主题仓库场景）。
 # 若此配置放在 exampleSite 中，需改为真实主题名，例如 theme = "HugoMedia"。
-theme = "HugoMedia"
+# theme = "HugoMedia"
+
+
+# ───────────────────────────────────────────────────────────
+# 模块依赖
+# ───────────────────────────────────────────────────────────
+[module]
+#   replacements = 'github.com/noochemist/diary -> ../../zsdiary'
+  [module.hugoVersion]
+    extended = true
+    min = "0.140.0"
+
+[[module.imports]]
+path = 'github.com/noochemist/diary'
+
+
+[[module.imports.mounts]]
+    source = 'Blog/zh-hans'
+    target = 'content'
+#     files = ['diary/**', 'article/**', '!diet/**']           # 排除 drafts 文件夹
+[module.imports.mounts.sites.matrix]
+languages = ["zh-hans"]
+
+[[module.imports.mounts]]
+    source = 'Blog/en'
+    target = 'content'
+[module.imports.mounts.sites.matrix]
+languages = ["en"]
+
+[[module.imports.mounts]]
+    source = 'Blog/lzh'
+    target = 'content'
+[module.imports.mounts.sites.matrix]
+languages = ["lzh"]
+
+  # ---------- article -----------
+# [[module.imports.mounts]]
+#     source = 'Blog/article'
+#     target = 'content/article'
+# [module.imports.mounts.sites.matrix]
+# languages = ["zh-hans"]
+# 
+# [[module.imports.mounts]]
+#     source = 'Blog/article_en'
+#     target = 'content/article_en'
+# [module.imports.mounts.sites.matrix]
+# languages = ["en"]
+# 
+# [[module.imports.mounts]]
+#     source = 'Blog/articles_lit'
+#     target = 'content/articles_lit'
+# [module.imports.mounts.sites.matrix]
+# languages = ["zh-lit"]
+
+
+# [[module.imports.mounts]]
+# source = 'Blog/tutorials'
+# target = 'content/tutorials'
+# 
+# [[module.imports.mounts]]
+# source = 'Blog/notes'
+# target = 'content/notes'
+
 
 # ───────────────────────────────────────────────────────────
 # 菜单与导航（Hugo 原生 [[menu.main]]）
@@ -139,6 +208,7 @@ theme = "HugoMedia"
   # 值不写目录：avatar = "logo.png"     → assets/images/logo.png
   # 也可填写含目录的相对路径：avatar = "brand/logo.png" → assets/brand/logo.png
   # avatar = "logo.png"
+#   avatar = "avatar.png"
 
   # ── 字体配置 ───────────────────────────────────────────
   # 支持系统字体、web font、自托管字体
@@ -166,6 +236,7 @@ theme = "HugoMedia"
 
   # ── 功能开关 ────────────────────────────────────────────
   [params.features]
+    requireFrontMatter = true
     darkMode      = true     # 暗黑模式切换
     spa           = true     # SPA 无刷新导航 (swup)
     search        = true     # 站内搜索 (Pagefind / 本地索引)
@@ -199,9 +270,12 @@ theme = "HugoMedia"
     # twitterCreator = "@author"
 
   # ── 作者卡片 ────────────────────────────────────────────
+  # 注意：此处的 avatar 是文章页 / 卡片内的作者头像（静态资源路径），
+  # 不作为顶部导航的站点头像使用；站点头像由上方 [params].avatar 控制。
+
   [params.author]
     name        = "Noochemist"
-    avatar      = "/images/avatar.jpg"
+    avatar      = "/images/avatar.png"
     bio         = "炼心士"
     location    = "Cosmos"
     email       = "dustandrain@yeah.net"
@@ -342,24 +416,16 @@ theme = "HugoMedia"
     style = "monokai"
 
 # ───────────────────────────────────────────────────────────
-# 模块依赖
-# ───────────────────────────────────────────────────────────
-[module]
-  [module.hugoVersion]
-    extended = true
-    min = "0.140.0"
-
-# ───────────────────────────────────────────────────────────
 # 安全：放行 npm 依赖的读取（swup 等由 Hugo js.Build 从 node_modules 打包）
 # ⚠️ 注意：Hugo 出于安全考虑【不会】合并主题配置里的 [security] 段，
 # 请把下面这段复制到【你的站点】hugo.toml（而非主题内）才能生效。
 # 默认 allowread = ['.'] 只允许读取站点工作目录；当主题位于工作目录之外
 # （Hugo Modules 缓存 / exampleSite 符号链接）时，需加入主题 node_modules：
 #
-#   [security]
-#     [security.node]
-#       [security.node.permissions]
-#         allowread = ['.', '../node_modules']
+  [security]
+    [security.node]
+      [security.node.permissions]
+        allowread = ['.', '../node_modules']
 #
 # 若主题以子模块方式放在站点 themes/ 目录下，则默认 '.' 已覆盖，无需此配置。
 # ───────────────────────────────────────────────────────────

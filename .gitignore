@@ -1,8 +1,14 @@
 # ============================================
 # project specific
 # ============================================
+.hugo_build.lock
+public/
+hugo.log
+hugo.pid
+tests/reports/
+/content/
 
-
+openspec/
 nohup.out
 # ============================================
 # common ignore files

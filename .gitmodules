@@ -1,3 +1,4 @@
 [submodule "themes/HugoMedia"]
 	path = themes/HugoMedia
 	url = https://github.com/Noochemist/HugoMedia.git
+	branch = main

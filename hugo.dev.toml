@@ -1,0 +1,8 @@
+# command reference:
+# hugo server --config hugo.toml,hugo.dev.toml --bind 0.0.0.0 
+# or, 
+# ps -p $(<hugo.pid)|grep hugo && kill $(cat hugo.pid); hugo server  --config hugo.toml,hugo.dev.toml --bind 0.0.0.0 & echo $! > hugo.pid
+
+[module]
+replacements = 'github.com/noochemist/diary -> ../../zsdiary'
+
