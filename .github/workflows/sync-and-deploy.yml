@@ -23,7 +23,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+
+  # ==========================================
+  # Job 1: 同步主题、安装依赖、构建 Hugo 网站
+  # ==========================================
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -74,7 +78,6 @@ jobs:
         run: npm install
 
       # 7. 配置私有 diary 仓库访问
-      # 保留原工作流中的私有仓库认证配置
       - name: Configure private diary access
         run: |
           git config --global \
@@ -97,10 +100,23 @@ jobs:
 
       # 11. 上传网站构建产物
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./public
 
+  # ==========================================
+  # Job 2: 部署 GitHub Pages
+  # ==========================================
+  deploy:
+    runs-on: ubuntu-latest
+
+    needs: build
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       # 12. 部署 GitHub Pages
       - name: Deploy to GitHub Pages
         id: deployment
