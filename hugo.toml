@@ -361,7 +361,7 @@ languages = ["lzh"]
     giscusCategory  = "Announcements"
     giscusCategoryId = "DIC_kwDOV8Xps84DL_0j"
     # 多语言评论分立/合并（公共参数，当前仅 giscus 已实现）："off" 各语言评论独立互不串台；"on" 所有语言共享同一份讨论。
-    i18nCommentShare = "off"
+    i18nCommentShare = "on"
     utterancesRepo  = ""
     twikooEnvId     = ""
     walineServerUrl = ""
