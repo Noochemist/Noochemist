@@ -1931,7 +1931,7 @@
     cleanup: () => cleanup3,
     init: () => init13
   });
-  var DRAWER_OPEN, SEARCH_OPEN, SEL_DRAWER_TOGGLE, SEL_SEARCH_TOGGLE, SEL_SEARCH_UI, SEL_SIDENAV_MAIN, backdrop, onDocClick3, onKeydown, onContentReplaced, bodyHas, bodySet, syncDrawerAria, closeDrawer, closeSearch, toggleDrawer, toggleSearch, onClick, onKey3, ensureBackdrop, syncSidenav, init13, cleanup3;
+  var DRAWER_OPEN, SEARCH_OPEN, SEL_DRAWER_TOGGLE, SEL_SEARCH_TOGGLE, SEL_SEARCH_UI, SEL_SIDENAV, SEL_SIDENAV_MAIN, SWIPE_DX, SWIPE_RATIO, backdrop, onDocClick3, onDocCaptureClick, onKeydown, onContentReplaced, onDocSwipeStart, onDocSwipeMove, onDocSwipeEnd, swipe, bodyHas, bodySet, syncDrawerAria, closeDrawer, closeSearch, toggleDrawer, toggleSearch, onClick, onClickCapture, touchById, onSwipeStart, onSwipeMove, onSwipeEnd, onKey3, ensureBackdrop, syncSidenav, init13, cleanup3;
   var init_topbar = __esm({
     "ns-hugo-imp:/Users/schore/zscodes/Noochemist/themes/HugoMedia/assets/js/features/topbar.js"() {
       DRAWER_OPEN = "nav-drawer-open";
@@ -1939,11 +1939,19 @@
       SEL_DRAWER_TOGGLE = "[data-nav-drawer-toggle]";
       SEL_SEARCH_TOGGLE = "[data-search-toggle]";
       SEL_SEARCH_UI = "[data-search]";
+      SEL_SIDENAV = ".xhs-sidenav";
       SEL_SIDENAV_MAIN = "#xhs-sidenav-main";
+      SWIPE_DX = 40;
+      SWIPE_RATIO = 1.2;
       backdrop = null;
       onDocClick3 = null;
+      onDocCaptureClick = null;
       onKeydown = null;
       onContentReplaced = null;
+      onDocSwipeStart = null;
+      onDocSwipeMove = null;
+      onDocSwipeEnd = null;
+      swipe = null;
       bodyHas = (cls) => document.body.classList.contains(cls);
       bodySet = (cls, on) => document.body.classList.toggle(cls, on);
       syncDrawerAria = () => {
@@ -1986,6 +1994,44 @@
         }
         if (bodyHas(SEARCH_OPEN) && !event.target.closest(SEL_SEARCH_UI)) closeSearch();
       };
+      onClickCapture = (event) => {
+        if (!bodyHas(DRAWER_OPEN)) return;
+        const t = event.target;
+        if (!t || typeof t.closest !== "function") return;
+        if (t.closest(SEL_DRAWER_TOGGLE) || t.closest(SEL_SEARCH_TOGGLE)) return;
+        if (t.closest(SEL_SIDENAV)) return;
+        if (t.closest("a[href]")) {
+          event.preventDefault();
+          event.stopPropagation();
+          closeDrawer();
+        }
+      };
+      touchById = (event, id) => {
+        const list = event.changedTouches && event.changedTouches.length ? event.changedTouches : event.touches;
+        if (!list) return null;
+        for (let i = 0; i < list.length; i++) if (list[i].identifier === id) return list[i];
+        return null;
+      };
+      onSwipeStart = (event) => {
+        if (!bodyHas(DRAWER_OPEN)) return;
+        const t = event.changedTouches && event.changedTouches[0];
+        if (!t) return;
+        swipe = { id: t.identifier, x: t.clientX, y: t.clientY };
+      };
+      onSwipeMove = (event) => {
+        if (!swipe) return;
+        const t = touchById(event, swipe.id);
+        if (!t) return;
+        const dx = t.clientX - swipe.x;
+        const dy = t.clientY - swipe.y;
+        if (dx < -SWIPE_DX && Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO) {
+          swipe = null;
+          closeDrawer();
+        }
+      };
+      onSwipeEnd = (event) => {
+        if (swipe && touchById(event, swipe.id)) swipe = null;
+      };
       onKey3 = (event) => {
         if (event.key !== "Escape") return;
         if (bodyHas(DRAWER_OPEN)) closeDrawer();
@@ -2018,9 +2064,18 @@
         ensureBackdrop();
         if (onContentReplaced) return { destroy: cleanup3 };
         onDocClick3 = onClick;
+        onDocCaptureClick = onClickCapture;
         onKeydown = onKey3;
+        onDocSwipeStart = onSwipeStart;
+        onDocSwipeMove = onSwipeMove;
+        onDocSwipeEnd = onSwipeEnd;
         document.addEventListener("click", onDocClick3);
+        document.addEventListener("click", onDocCaptureClick, true);
         document.addEventListener("keydown", onKeydown);
+        document.addEventListener("touchstart", onDocSwipeStart);
+        document.addEventListener("touchmove", onDocSwipeMove, { passive: true });
+        document.addEventListener("touchend", onDocSwipeEnd);
+        document.addEventListener("touchcancel", onDocSwipeEnd);
         onContentReplaced = syncSidenav;
         document.addEventListener("theme:content-replaced", onContentReplaced);
         return { destroy: cleanup3 };
@@ -2028,9 +2083,19 @@
       cleanup3 = () => {
         if (!onDocClick3) return;
         document.removeEventListener("click", onDocClick3);
+        document.removeEventListener("click", onDocCaptureClick, true);
         document.removeEventListener("keydown", onKeydown);
+        document.removeEventListener("touchstart", onDocSwipeStart);
+        document.removeEventListener("touchmove", onDocSwipeMove);
+        document.removeEventListener("touchend", onDocSwipeEnd);
+        document.removeEventListener("touchcancel", onDocSwipeEnd);
         onDocClick3 = null;
+        onDocCaptureClick = null;
         onKeydown = null;
+        onDocSwipeStart = null;
+        onDocSwipeMove = null;
+        onDocSwipeEnd = null;
+        swipe = null;
         if (onContentReplaced) {
           document.removeEventListener("theme:content-replaced", onContentReplaced);
           onContentReplaced = null;

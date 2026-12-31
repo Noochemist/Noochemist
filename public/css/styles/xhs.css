@@ -288,6 +288,9 @@ body.style-xhs {
   transform: translateY(-2px);
   text-decoration: none;
 }
+body.nav-drawer-open .xhs-card {
+  -webkit-tap-highlight-color: transparent;
+}
 .xhs-pin {
   position: absolute;
   top: 0.5rem;
@@ -426,10 +429,15 @@ body.is-page #xhs-sidenav-main {
   color: var(--color-fg);
   cursor: pointer;
 }
-.xhs-menu-btn:hover,
 .xhs-menu-btn[aria-expanded=true] {
   border-color: var(--brand);
   color: var(--brand);
+}
+@media (hover: hover) and (pointer: fine) {
+  .xhs-menu-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
 }
 .xhs-menu-btn .menu-ico svg {
   width: 1.25em;
