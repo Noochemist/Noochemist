@@ -8,7 +8,7 @@ theme = "HugoMedia"
 # ───────────────────────────────────────────────────────────
 # 基础配置
 # ───────────────────────────────────────────────────────────
-baseURL = "https://example.org/"
+baseURL = "https://noochemist.github.io"
 # 多语言：中文为主（默认），英文为辅，可扩展更多语言。
 # 采用"不同语言不同 contentDir"，各语言内容互不干扰。
 # 官方文档：https://gohugo.io/content-management/multilingual/
