@@ -1,6 +1,7 @@
 # ============================================
 # project specific
 # ============================================
+
 .hugo_build.lock
 hugo.log
 hugo.pid
@@ -11,6 +12,9 @@ public/
 openspec/
 .codebuddy/records/runtime/
 nohup.out
+
+.vscode/
+
 # ============================================
 # common ignore files
 # ============================================
