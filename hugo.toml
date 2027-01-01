@@ -140,34 +140,48 @@ languages = ["lzh"]
   weight     = 20
 
 [[menu.main]]
-  identifier = "about"
-  name       = "about"
-  pageRef    = "/about"
-  weight     = 60
-
-[[menu.main]]
-  identifier = "collects"
-  name       = "collects"
-  pageRef    = "/collects"
+  identifier = "diary"
+  name       = "diary"
+  pageRef    = "/diary"
   weight     = 30
-
-# 以下为可选导航项，取消注释即可启用（对应 content/ 下需有同名文件夹）
-# [[menu.main]]
-#   identifier = "recommends"
-#   name       = "recommends"
-#   pageRef    = "/recommends"
-#   weight     = 40
-[[menu.main]]
-  identifier = "projects"
-  name       = "projects"
-  pageRef    = "/projects"
-  weight     = 50
-
-[[menu.main]]
+  
+  [[menu.main]]
   identifier = "coding"
   name       = "coding"
   pageRef    = "/coding"
-  weight     = 35
+  weight     = 40
+
+
+[[menu.main]]
+  identifier = "noochemistry"
+  name       = "noochemistry"
+  pageRef    = "/noochemistry"
+  weight     = 50
+
+# 以下为可选导航项，取消注释即可启用（对应 content/ 下需有同名文件夹）
+[[menu.main]]
+  identifier = "recommends"
+  name       = "recommends"
+  pageRef    = "/recommends"
+  weight     = 60
+# [[menu.main]]
+#   identifier = "projects"
+#   name       = "projects"
+#   pageRef    = "/projects"
+#   weight     = 50
+
+[[menu.main]]
+  identifier = "secret"
+  name       = "secret"
+  pageRef    = "/secret"
+  weight     = 70
+  
+[[menu.main]]
+  identifier = "about"
+  name       = "about"
+  pageRef    = "/about"
+  weight     = 100
+
 
 # ───────────────────────────────────────────────────────────
 # 输出格式
