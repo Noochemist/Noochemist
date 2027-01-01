@@ -1,9 +1,9 @@
 ---
-name: noochemist-pages
+name: noo-pages
 description: Noochemist 个人主页（GitHub Pages）多仓库状态检查与自动部署推送。当用户提到「查看我的个人主页状态」「个人主页状态」「查看GitHub Pages状态」，或要求推送/更新/重新部署个人主页网站时使用。管理 zsdiary(diary)、Noogo_theme(HugoMedia)、Noochemist 三个本地仓库及其 github/gitcode/gitee 远程同步。
 ---
 
-# noochemist-pages — 个人主页状态与部署
+# noo-pages — 个人主页状态与部署
 
 本项目（Noochemist 个人博客）是一个 GitHub Pages 自动部署体系，包含 4 个仓库：
 
@@ -26,28 +26,28 @@ description: Noochemist 个人主页（GitHub Pages）多仓库状态检查与�
 一切可脚本化的操作都用脚本完成：
 
 ```
-python3 .agents/skills/noochemist-pages/scripts/auto_pages.py -s   # 检查 3 个仓库状态并给出建议
-python3 .agents/skills/noochemist-pages/scripts/auto_pages.py -u   # 按依赖顺序提交并推送有更新的仓库
-python3 .agents/skills/noochemist-pages/scripts/auto_pages.py -u -m "提交信息"   # 提交时指定信息
-python3 .agents/skills/noochemist-pages/scripts/auto_pages.py -d   # 仅推送 Noochemist，触发重新部署 Pages
-python3 .agents/skills/noochemist-pages/scripts/auto_pages.py -h   # 帮助
+python3 .agents/skills/noo-pages/scripts/noo-pages.py -s   # 检查 3 个仓库状态
+python3 .agents/skills/noo-pages/scripts/noo-pages.py -u   # 并行推送有更新的仓库
+python3 .agents/skills/noo-pages/scripts/noo-pages.py -u -m "提交信息"   # 提交时指定信息
+python3 .agents/skills/noo-pages/scripts/noo-pages.py -d   # 仅推送 Noochemist，触发重新部署 Pages
+python3 .agents/skills/noo-pages/scripts/noo-pages.py -h   # 帮助
 ```
 
-推送顺序固定为依赖顺序：`zsdiary(diary) → Noogo_theme(HugoMedia) → Noochemist`。
+推送并行执行：仓库间、同仓库的三个远程间都并行（任一仓库 push 都会触发 Actions 重新构建网站，无先后依赖）；提交环节仍按上方表格顺序依次进行。
 
 ## 工作流程
 
 ### 状态查询（口令：查看我的个人主页状态 / 个人主页状态 / 查看GitHub Pages状态）
 
-1. 运行 `auto_pages.py -s`。
-2. 向用户汇报三个仓库的：分支、未提交改动、与远程的领先/落后、最近提交、脚本给出的建议。
+1. 运行 `noo-pages.py -s`。
+2. 脚本以三栏表格输出（仓库 | 提交状态 | 未提交改动），不含建议栏；据此向用户汇报三个仓库的状态，**下一步动作建议由模型根据状态自行给出**，不要等待脚本输出建议。
 3. 只报告与建议，不主动执行提交或推送。
 
 ### 推送更新网站
 
 1. 先运行 `-s` 确认状态。
 2. **按照项目 AGENTS.md §3.3 的约定，推送属于需要确认的动作：先向用户说明将要提交/推送的内容，得到确认后再执行。**
-3. 有未提交改动时，与用户确认提交信息后运行 `-u -m "<信息>"`；脚本会按依赖顺序提交并同步推送三个远程。
+3. 有未提交改动时，与用户确认提交信息后运行 `-u -m "<信息>"`；脚本会依次提交，并并行推送所有仓库的远程（仓库间与仓库内远程均并行）。注意 `-m` 对所有仓库使用同一条提交信息；需要按仓库定制提交信息时，先分别 `git commit` 各仓库，再运行 `-u` 推送。
 4. 仅需让 Pages 重新构建（无内容变化）时用 `-d`。
 5. 推送完成后提示用户：GitHub Pages 由 Noochemist 仓库的 Actions 自动拉取 diary 与 HugoMedia 并部署，可到仓库 Actions 页查看进度；gitee/gitcode 为备份同步，Pages 仅在 GitHub 上部署。
 
