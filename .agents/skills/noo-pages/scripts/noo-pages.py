@@ -320,7 +320,8 @@ def cmd_update(args):
             continue
         branch = st["branch"]
         acted = False
-        if st["dirty"]:
+        tracked_dirty = [d for d in st["dirty"] if not d.strip().startswith("??")]
+        if tracked_dirty:
             if args.message:
                 if not commit_all(repo["path"], args.message):
                     exit_code = 1
@@ -328,10 +329,12 @@ def cmd_update(args):
                 acted = True
             else:
                 print("  有未提交改动且未提供 -m 提交信息，跳过该仓库:")
-                for line in st["dirty"][:10]:
+                for line in tracked_dirty[:10]:
                     print(f"    {line.strip()}")
                 exit_code = 1
                 continue
+        elif st["dirty"]:
+            print("  仅有未跟踪文件（不影响推送），继续")
         ahead, behind = st["ahead"], st["behind"]
         if behind:
             print(f"  本地落后 {st['upstream']} {behind} 个提交，跳过推送，请先处理")
